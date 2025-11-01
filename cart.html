@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - Apple Store</title>
+    <meta name="description" content="Review your selected Apple products and proceed to checkout.">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body data-page="cart">
+    <!-- Header -->
+    <header>
+        <nav>
+            <a href="index.html" class="logo">🍎 Apple Store</a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">All Products</a></li>
+                <li><a href="products.html#airpods">AirPods</a></li>
+                <li><a href="products.html#iphones">iPhones</a></li>
+                <li><a href="index.html#contact">Contact</a></li>
+            </ul>
+            <button class="cart-icon" aria-label="Shopping Cart">
+                🛒
+                <span class="cart-count">0</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Cart Content -->
+    <div class="cart-container">
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; flex-wrap: wrap; gap: 20px;">
+            <h1 style="font-size: 2.5rem; font-weight: 700;">Shopping Cart</h1>
+            <a href="products.html" style="color: var(--primary-color); text-decoration: none; font-weight: 600;">← Continue Shopping</a>
+        </div>
+
+        <!-- Cart Items -->
+        <div class="cart-items">
+            <!-- Cart items will be loaded dynamically -->
+        </div>
+
+        <!-- Cart Summary -->
+        <div class="cart-summary" style="display: none;">
+            <!-- Summary will be loaded dynamically -->
+        </div>
+
+        <!-- Recommended Products -->
+        <div style="margin-top: 60px;">
+            <h2 style="text-align: center; margin-bottom: 40px; font-size: 2rem;">You Might Also Like</h2>
+            <div class="recommended-products" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                <!-- Recommended products will be loaded dynamically -->
+            </div>
+        </div>
+
+        <!-- Security & Trust -->
+        <div style="background: var(--light-gray); padding: 40px; border-radius: var(--border-radius); margin-top: 60px; text-align: center;">
+            <h3 style="margin-bottom: 30px; font-size: 1.5rem;">Shop with Confidence</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px;">
+                <div>
+                    <div style="font-size: 2rem; margin-bottom: 10px;">🔒</div>
+                    <h4 style="margin-bottom: 10px;">Secure Checkout</h4>
+                    <p style="color: var(--medium-gray); font-size: 0.9rem;">256-bit SSL encryption protects your personal information</p>
+                </div>
+                <div>
+                    <div style="font-size: 2rem; margin-bottom: 10px;">🚚</div>
+                    <h4 style="margin-bottom: 10px;">Free Shipping</h4>
+                    <p style="color: var(--medium-gray); font-size: 0.9rem;">Free shipping on orders over $100</p>
+                </div>
+                <div>
+                    <div style="font-size: 2rem; margin-bottom: 10px;">↩️</div>
+                    <h4 style="margin-bottom: 10px;">Easy Returns</h4>
+                    <p style="color: var(--medium-gray); font-size: 0.9rem;">14-day return policy, no questions asked</p>
+                </div>
+                <div>
+                    <div style="font-size: 2rem; margin-bottom: 10px;">🛡️</div>
+                    <h4 style="margin-bottom: 10px;">Warranty</h4>
+                    <p style="color: var(--medium-gray); font-size: 0.9rem;">1-year limited warranty on all products</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer style="margin-top: 80px;">
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#privacy">Privacy Policy</a>
+                <a href="#terms">Terms of Service</a>
+                <a href="#support">Support</a>
+                <a href="#about">About Us</a>
+                <a href="#careers">Careers</a>
+            </div>
+            <div style="margin-top: 30px;">
+                <p>&copy; 2024 Apple Store. All rights reserved.</p>
+                <p style="margin-top: 10px; color: var(--medium-gray);">
+                    📧 support@applestore.com | 📞 1-800-APL-CARE | 📍 Cupertino, CA
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/cart.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Load recommended products
+            const recommendedContainer = document.querySelector('.recommended-products');
+            if (recommendedContainer) {
+                // Show products not in cart
+                const cartProductIds = cart.items.map(item => item.id);
+                const allProducts = [...products.airpods, ...products.iphones];
+                const recommendedProducts = allProducts.filter(product => !cartProductIds.includes(product.id)).slice(0, 4);
+
+                recommendedContainer.innerHTML = recommendedProducts.map(product => `
+                    <div class="product-card" data-id="${product.id}" style="padding: 20px;">
+                        <div class="product-image" style="height: 120px; font-size: 2rem;">${product.emoji}</div>
+                        <h4 style="margin: 15px 0 10px; font-size: 1rem;">${product.name}</h4>
+                        <div style="color: var(--primary-color); font-weight: 600; margin-bottom: 15px;">$${product.price.toFixed(2)}</div>
+                        <button class="add-to-cart" style="padding: 8px 16px; font-size: 14px;">Add to Cart</button>
+                    </div>
+                `).join('');
+            }
+
+            // Add promotional banner if cart is not empty
+            if (cart.items.length > 0) {
+                const cartContainer = document.querySelector('.cart-container');
+                const promoHTML = `
+                    <div style="background: linear-gradient(135deg, var(--primary-color), #0056CC); color: white; padding: 20px; border-radius: var(--border-radius); margin-bottom: 30px; text-align: center;">
+                        <h3 style="margin-bottom: 10px;">🎉 Special Offer!</h3>
+                        <p>Add $${(100 - cart.getTotal()).toFixed(2)} more to get <strong>FREE SHIPPING</strong></p>
+                    </div>
+                `;
+                
+                if (cart.getTotal() < 100) {
+                    cartContainer.insertAdjacentHTML('afterbegin', promoHTML);
+                }
+            }
+
+            // Add save for later functionality
+            window.saveForLater = function(productId) {
+                const item = cart.items.find(item => item.id === productId);
+                if (item) {
+                    // Save to localStorage
+                    let savedItems = JSON.parse(localStorage.getItem('savedForLater') || '[]');
+                    if (!savedItems.find(saved => saved.id === productId)) {
+                        savedItems.push(item);
+                        localStorage.setItem('savedForLater', JSON.stringify(savedItems));
+                    }
+                    
+                    // Remove from cart
+                    cart.removeItem(productId);
+                    cart.showNotification(`${item.name} saved for later!`);
+                }
+            };
+
+            // Add clear cart functionality
+            window.clearCart = function() {
+                if (confirm('Are you sure you want to clear your cart?')) {
+                    cart.clearCart();
+                    cart.showNotification('Cart cleared!');
+                }
+            };
+        });
+
+        // Add promo code functionality
+        function applyPromoCode() {
+            const promoInput = document.getElementById('promoCode');
+            const promoCode = promoInput.value.trim().toUpperCase();
+            
+            const validCodes = {
+                'WELCOME10': 0.10,
+                'APPLE15': 0.15,
+                'STUDENT': 0.05
+            };
+
+            if (validCodes[promoCode]) {
+                const discount = validCodes[promoCode];
+                const discountAmount = cart.getTotal() * discount;
+                
+                // Show success message
+                const message = `Promo code applied! You saved $${discountAmount.toFixed(2)}`;
+                cart.showNotification(message);
+                
+                // Update display (in a real app, this would update the cart total)
+                promoInput.value = '';
+                promoInput.placeholder = 'Code applied successfully!';
+                promoInput.disabled = true;
+            } else {
+                // Show error
+                const errorDiv = document.createElement('div');
+                errorDiv.className = 'error-message';
+                errorDiv.textContent = 'Invalid promo code';
+                errorDiv.style.marginTop = '10px';
+                
+                const existingError = promoInput.parentNode.querySelector('.error-message');
+                if (existingError) existingError.remove();
+                
+                promoInput.parentNode.appendChild(errorDiv);
+                
+                setTimeout(() => errorDiv.remove(), 3000);
+            }
+        }
+    </script>
+
+    <style>
+        .cart-item {
+            position: relative;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .cart-item:hover {
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .recommended-products .product-card {
+            transition: var(--transition);
+        }
+
+        .recommended-products .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .promo-section {
+            background: var(--light-gray);
+            padding: 20px;
+            border-radius: var(--border-radius);
+            margin: 20px 0;
+        }
+
+        .promo-input {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .promo-input input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid var(--medium-gray);
+            border-radius: var(--border-radius);
+        }
+
+        .promo-input button {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            .cart-container {
+                padding: 0 15px;
+            }
+            
+            .cart-item {
+                padding: 15px;
+            }
+            
+            .recommended-products {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+        }
+    </style>
+</body>
+</html>
